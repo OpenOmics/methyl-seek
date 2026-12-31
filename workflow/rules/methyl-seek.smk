@@ -255,7 +255,7 @@ rule prep_bisulphite_genome:
         int(allocated("threads", "prep_bisulphite_genome", cluster)),
     shell:
         """
-        module load bismark/0.23.0
+        module load bismark
         cd {params.outdir}
         # Symlink genomic FASTA Bismark folder,
         # bismark looks for the genomic FASTA
@@ -312,7 +312,7 @@ rule bismark_align:
         int(allocated("threads", "bismark_align", cluster)),
     shell:
         """
-        module load bismark/0.23.0 samtools
+        module load bismark samtools
         bismark \\
           --multicore {threads} \\
           --temp_dir /lscratch/$SLURM_JOBID/ \\
@@ -360,8 +360,8 @@ rule bismark_dedup:
         int(allocated("threads", "bismark_dedup", cluster)),
     shell:
         """
-        module load bismark/0.23.0
-        module load samtools/1.15
+        module load bismark
+        module load samtools
         cd {params.outdir}
         samtools view \\
           -hb {input.F1} \\
